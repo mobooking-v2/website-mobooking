@@ -1,5 +1,4 @@
-import type { Metadata, Viewport } from "next";
-import { InstallPrompt } from "@/components/install-prompt";
+import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
@@ -10,24 +9,8 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "MoBooking",
-  description: "Booking jadwal dengan mudah dari HP Anda",
-  applicationName: "MoBooking",
-  appleWebApp: {
-    capable: true,
-    title: "MoBooking",
-    statusBarStyle: "default",
-  },
-  icons: {
-    apple: "/icons/apple-touch-icon.png",
-  },
-};
-
-export const viewport: Viewport = {
-  themeColor: "#0f766e",
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
+  title: "Next.js and Supabase Starter Kit",
+  description: "The fastest way to build apps with Next.js and Supabase",
 };
 
 const geistSans = Geist({
@@ -42,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.className} antialiased`}>
         <ThemeProvider
           attribute="class"
@@ -51,7 +34,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
-          <InstallPrompt />
         </ThemeProvider>
       </body>
     </html>
