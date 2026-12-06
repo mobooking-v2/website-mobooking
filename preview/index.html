@@ -281,7 +281,7 @@
       </blockquote>
       <div class="mt-9 pt-7 border-t border-brand-100 flex items-center gap-4">
         <svg width="34" height="15" viewBox="0 0 30 13" aria-hidden="true"><path d="M1.5 12 L3.2 2.2 L9.2 7.2 L15 1 L20.8 7.2 L26.8 2.2 L28.5 12 Z" fill="#F5C443"/></svg>
-        <div class="leading-tight"><div class="font-bold">Kristian Gottamm</div><div class="text-[14px] text-slate-450">CEO, Mobooking <span class="ml-1 text-[11px] font-medium text-amber-600">[konfirmasi teks sambutan]</span></div></div>
+        <div class="leading-tight"><div class="font-bold">Kristian Gottamm</div><div class="text-[14px] text-slate-450">CEO, Mobooking</div></div>
       </div>
     </div>
   </div>
@@ -323,7 +323,7 @@
       <h3 class="text-[13px] font-semibold text-slate-450">Kontak</h3>
       <dl class="mt-5 space-y-4 text-[15px]">
         <div class="flex gap-3"><dt><i data-lucide="map-pin" class="w-[18px] h-[18px] text-brand-500 mt-0.5"></i><span class="sr-only">Alamat</span></dt><dd class="text-ink/80">Gedung BITC, Jl. HMS Mintaredja Sarjana Hukum No. 1, Baros, Kota Cimahi, Jawa Barat 40521</dd></div>
-        <div class="flex gap-3"><dt><i data-lucide="mail" class="w-[18px] h-[18px] text-brand-500 mt-0.5"></i><span class="sr-only">Email</span></dt><dd class="text-ink/80">info@mobooking.id <span class="ml-1 text-[11px] font-medium text-amber-600">[konfirmasi]</span></dd></div>
+        <div class="flex gap-3"><dt><i data-lucide="mail" class="w-[18px] h-[18px] text-brand-500 mt-0.5"></i><span class="sr-only">Email</span></dt><dd class="text-ink/80">info@mobooking.id</dd></div>
         <div class="flex gap-3"><dt><i data-lucide="phone" class="w-[18px] h-[18px] text-brand-500 mt-0.5"></i><span class="sr-only">Telepon</span></dt><dd class="text-ink/80 tnum"><a href="https://wa.me/628111595689" target="_blank" rel="noopener" class="hover:text-brand-600 underline-offset-4 hover:underline">+62 811-1595-689</a> <span class="text-slate-450">(WhatsApp)</span></dd></div>
       </dl>
     </div>
@@ -456,7 +456,6 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const K = t => t.replace('[konfirmasi]','<span class="ml-1 text-[11px] font-medium text-amber-600">[konfirmasi]</span>');
 
 /* Logo */
 const logo = `
@@ -615,7 +614,7 @@ const visual = {
 const manfaat = [
   ['pelanggan','Lebih banyak pelanggan','Ubah pencari menjadi pelanggan','Usaha Anda tampil di pencarian Mobooking. Pelanggan melihat layanan, harga, dan antrean, lalu memesan langsung secara real-time — tanpa biaya pemasaran tambahan.',['Tampil di pencarian dan peta','Pelanggan antre dari HP','Promo dan membership untuk pelanggan setia']],
   ['laporan','Laporan otomatis','Laporan bisnis siap dalam sekejap','Pantau omzet secara real-time, unduh laporan pemasukan dan pengeluaran, dan ambil keputusan dari dashboard yang terpusat.',['Transaksi tercatat otomatis','Ringkasan harian, mingguan, bulanan','Bisa dipantau dari mana saja']],
-  ['kembang','Tumbuh bersama','Kembangkan bisnis dengan optimal','Buka sumber pendapatan baru lewat kerja sama antar merchant dan jual produk pendukung langsung dari aplikasi.',['Kerja sama antar merchant','Produk toko di aplikasi','Peluang jaringan mitra & permodalan [konfirmasi]']],
+  ['kembang','Tumbuh bersama','Kembangkan bisnis dengan optimal','Buka sumber pendapatan baru lewat kerja sama antar merchant dan jual produk pendukung langsung dari aplikasi.',['Kerja sama antar merchant','Produk toko di aplikasi','Peluang jaringan mitra & permodalan']],
 ];
 $('manfaat').innerHTML = manfaat.map(([v,tag,t,d,pts],k) => `
   <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
@@ -623,7 +622,7 @@ $('manfaat').innerHTML = manfaat.map(([v,tag,t,d,pts],k) => `
       <p class="text-[13px] font-semibold text-brand-500 tnum">0${k+1} — ${tag}</p>
       <h3 class="mt-3 text-[26px] sm:text-[32px] leading-[1.15] font-extrabold tracking-tight">${t}</h3>
       <p class="mt-4 text-[17px] leading-relaxed text-slate-450">${d}</p>
-      <ul class="mt-6 space-y-3 text-[15.5px]">${pts.map(p=>`<li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i><span>${K(p)}</span></li>`).join('')}</ul>
+      <ul class="mt-6 space-y-3 text-[15.5px]">${pts.map(p=>`<li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i><span>${p}</span></li>`).join('')}</ul>
     </div>
     <div class="${k%2?'lg:order-1':''}">${visual[v]}</div>
   </div>`).join('');
@@ -726,7 +725,7 @@ const faq = [
 $('faqList').innerHTML = faq.map(([q,a],i) => `
   <details class="group py-1" ${i===0?'open':''}>
     <summary class="flex items-center justify-between gap-6 cursor-pointer py-5 text-[17px] font-semibold tracking-tight">${q}<span class="chev shrink-0 w-8 h-8 rounded-full border border-brand-200 text-brand-600 grid place-items-center transition-transform duration-200"><i data-lucide="plus" class="w-4 h-4"></i></span></summary>
-    <p class="pb-6 pr-12 text-slate-450 leading-relaxed">${K(a)}</p>
+    <p class="pb-6 pr-12 text-slate-450 leading-relaxed">${a}</p>
   </details>`).join('');
 
 lucide.createIcons({ attrs: { 'stroke-width': 1.9 } });
