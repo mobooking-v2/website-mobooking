@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobooking — Aplikasi Kelola Bisnis Jasa & Layanan</title>
+<meta name="description" content="Kelola antrean, layanan, operator, pelanggan, dan keuangan bisnis jasa Anda dalam satu aplikasi. Semua mudah, mudahkan semua!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: { 50:'#F0F4FE', 100:'#E1E9FD', 200:'#C4D3FA', 300:'#9AB3F5', 500:'#3F69EB', 600:'#3459D6', 700:'#2B48B0', 900:'#16245C' },
+          crown: '#F5C443',
+          ink: '#0F1733',
+          slate: { 450:'#5B6683' },
+          page: '#FCFDFF',
+        },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+        letterSpacing: { tightest: '-.035em' },
+        boxShadow: {
+          soft: '0 1px 2px rgba(15,23,51,.04), 0 8px 24px -12px rgba(15,23,51,.12)',
+          lift: '0 2px 4px rgba(15,23,51,.04), 0 24px 48px -20px rgba(43,72,176,.28)',
+        },
+      }
+    }
+  }
+</script>
+<script src="https://unpkg.com/lucide@0.511.0/dist/umd/lucide.min.js"></script>
+<style>
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background:#FCFDFF; font-feature-settings: "cv11", "ss01"; }
+  section[id], footer[id] { scroll-margin-top: 80px; }
+  details > summary { list-style:none; } details > summary::-webkit-details-marker { display:none; }
+  details[open] .chev { transform: rotate(45deg); }
+  .tnum { font-variant-numeric: tabular-nums; }
+  /* Perangkat */
+  .device { position:relative; border-radius:38px; padding:9px; background:linear-gradient(145deg,#F4F6FB,#DCE1EC); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 1px 0 rgba(15,23,51,.05), 0 40px 70px -30px rgba(22,36,92,.45); }
+  .device > .screen { border-radius:30px; overflow:hidden; background:#fff; height:100%; position:relative; }
+  .device .island { position:absolute; top:9px; left:50%; transform:translateX(-50%); width:78px; height:20px; border-radius:99px; background:#0F1733; z-index:5; }
+  .grid-bg { background-image: linear-gradient(rgba(63,105,235,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(63,105,235,.07) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 30%, transparent 75%); }
+  .reveal { opacity:0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+  .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
+</style>
+</head>
+<body class="font-sans text-ink antialiased">
+
+
+<!-- HEADER -->
+<header id="top" class="sticky top-0 z-40 transition-colors">
+  <div class="absolute inset-0 bg-page/80 backdrop-blur-md border-b border-transparent transition-colors" id="headerBg"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-6">
+    <a href="#beranda" class="shrink-0" aria-label="Mobooking — kembali ke atas" data-logo></a>
+    <nav class="hidden lg:flex items-center gap-1 text-[14.5px] font-medium text-ink/75">
+      <a href="#solusi" class="px-3 py-2 rounded-md hover:text-ink hover:bg-brand-50">Solusi</a>
+      <a href="#fitur" class="px-3 py-2 rounded-md hover:text-ink hover:bg-brand-50">Fitur</a>
+      <a href="#harga" class="px-3 py-2 rounded-md hover:text-ink hover:bg-brand-50">Harga</a>
+      <a href="#faq" class="px-3 py-2 rounded-md hover:text-ink hover:bg-brand-50">FAQ</a>
+      <a href="#sambutan" class="px-3 py-2 rounded-md hover:text-ink hover:bg-brand-50">CEO</a>
+      <a href="#kontak" class="px-3 py-2 rounded-md hover:text-ink hover:bg-brand-50">Kontak</a>
+    </nav>
+    <div class="hidden lg:flex items-center gap-2">
+      <a href="https://wa.me/628111595689?text=Halo%20Mobooking%2C%20saya%20ingin%20menjadwalkan%20demo%20aplikasi%20Mobooking." target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg text-[14.5px] font-semibold text-brand-600 hover:bg-brand-50">Jadwalkan Demo</a>
+      <a href="#harga" data-daftar class="px-4 py-2.5 rounded-lg text-[14.5px] font-semibold bg-brand-500 text-white hover:bg-brand-600 shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_6px_16px_-6px_rgba(63,105,235,.7)]">Gabung Mitra</a>
+    </div>
+    <button id="menuBtn" class="lg:hidden -mr-2 p-2 rounded-lg hover:bg-brand-50" aria-label="Buka menu" aria-expanded="false"><i data-lucide="menu" class="w-6 h-6"></i></button>
+  </div>
+  <div id="mobileMenu" class="lg:hidden hidden relative bg-white border-b border-brand-100">
+    <nav class="px-4 pb-5 pt-2 flex flex-col text-[16px] font-medium">
+      <a href="#solusi" class="py-3 border-b border-brand-50">Solusi</a><a href="#fitur" class="py-3 border-b border-brand-50">Fitur</a><a href="#harga" class="py-3 border-b border-brand-50">Harga</a><a href="#faq" class="py-3 border-b border-brand-50">FAQ</a><a href="#sambutan" class="py-3 border-b border-brand-50">CEO</a><a href="#kontak" class="py-3">Kontak</a>
+      <div class="grid grid-cols-2 gap-3 pt-3">
+        <a href="https://wa.me/628111595689?text=Halo%20Mobooking%2C%20saya%20ingin%20menjadwalkan%20demo%20aplikasi%20Mobooking." target="_blank" rel="noopener" class="text-center px-4 py-3 rounded-lg border border-brand-200 text-brand-600 font-semibold">Jadwalkan Demo</a>
+        <a href="#harga" data-daftar class="text-center px-4 py-3 rounded-lg bg-brand-500 text-white font-semibold">Gabung Mitra</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="beranda" class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(1200px_500px_at_75%_-10%,#E1E9FD_0%,transparent_60%)]"></div>
+  <div class="absolute inset-0 -z-10 grid-bg"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 lg:pt-20 pb-14 grid lg:grid-cols-[1.05fr_.95fr] gap-12 lg:gap-6 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full bg-white border border-brand-100 px-3 py-1.5 text-[13px] font-medium text-ink/80 shadow-soft">
+        <svg width="18" height="8" viewBox="0 0 30 13" aria-hidden="true"><path d="M1.5 12 L3.2 2.2 L9.2 7.2 L15 1 L20.8 7.2 L26.8 2.2 L28.5 12 Z" fill="#F5C443"/></svg>
+        Semua mudah, mudahkan semua!
+      </p>
+      <h1 class="mt-6 text-[40px] leading-[1.04] sm:text-[54px] lg:text-[60px] font-extrabold tracking-tightest">
+        Aplikasi <span class="text-brand-500">one stop solution</span> untuk bisnis jasa &amp; layanan Anda
+      </h1>
+      <p class="mt-6 text-[17px] sm:text-lg leading-relaxed text-slate-450 max-w-[34rem]">Antrean online dan offline, layanan &amp; harga, operator, pelanggan, sampai laporan keuangan — dikelola dari satu aplikasi di HP Anda.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#harga" data-daftar class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_10px_24px_-10px_rgba(63,105,235,.8)]">Gunakan Sekarang, Gratis<i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="#solusi" class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-brand-100 font-semibold text-ink hover:border-brand-200 shadow-soft"><i data-lucide="play-circle" class="w-[18px] h-[18px] text-brand-500"></i>Lihat cara kerjanya</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 max-w-md divide-x divide-brand-100 border-y border-brand-100">
+        <div class="py-4 pr-4"><dt class="text-[12px] text-slate-450">Mulai</dt><dd class="mt-1 font-bold">Rp0</dd></div>
+        <div class="py-4 px-4"><dt class="text-[12px] text-slate-450">Peran</dt><dd class="mt-1 font-bold">Owner &amp; Operator</dd></div>
+        <div class="py-4 pl-4"><dt class="text-[12px] text-slate-450">Antrean</dt><dd class="mt-1 font-bold">Real-time</dd></div>
+      </dl>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[520px] h-[520px] sm:h-[560px]" aria-hidden="true">
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[440px] h-[440px] rounded-full bg-brand-500/10 blur-2xl"></div>
+      <div class="device absolute left-0 sm:left-2 top-14 w-[236px] h-[480px] -rotate-[4deg]" data-phone="cari"></div>
+      <div class="device absolute right-0 sm:right-2 top-0 w-[248px] h-[510px] rotate-[3deg]" data-phone="owner"></div>
+      <!-- chip melayang -->
+      <div class="absolute -left-2 sm:left-[-28px] bottom-10 bg-white rounded-2xl shadow-lift border border-brand-50 px-4 py-3 hidden sm:flex items-center gap-3 reveal">
+        <span class="w-9 h-9 rounded-xl bg-emerald-50 grid place-items-center"><i data-lucide="bell-ring" class="w-[18px] h-[18px] text-emerald-600"></i></span>
+        <div class="text-[12.5px] leading-tight"><div class="font-semibold">Pesanan baru via aplikasi</div><div class="text-slate-450 mt-0.5">Cuci + Wax · antrean #9</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kategori -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="flex items-center gap-4">
+      <p class="shrink-0 text-[13px] font-medium text-slate-450">Cocok untuk</p>
+      <div class="h-px flex-1 bg-brand-100"></div>
+    </div>
+    <ul class="mt-5 flex gap-2.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" id="kategori"></ul>
+  </div>
+</section>
+
+<!-- SOLUSI -->
+<section id="solusi" class="bg-white border-y border-brand-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+    <div class="grid lg:grid-cols-2 gap-6 lg:gap-16 items-end">
+      <div>
+        <p class="text-[13px] font-semibold text-brand-500">One stop solution</p>
+        <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest">Transformasi digital untuk jasa &amp; layanan</h2>
+      </div>
+      <p class="text-[17px] leading-relaxed text-slate-450 lg:pb-1.5">Berhenti mencatat di buku dan grup chat. Mobooking menyatukan operasional, pemasaran, dan keuangan usaha Anda dalam satu alur kerja.</p>
+    </div>
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-brand-100 rounded-2xl overflow-hidden border border-brand-100" id="pilar"></div>
+  </div>
+</section>
+
+<!-- MANFAAT -->
+<section class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-[13px] font-semibold text-brand-500">Kenapa Mobooking</p>
+      <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest">Tingkatkan keuntungan, raih lebih banyak pelanggan</h2>
+    </div>
+    <div class="mt-16 space-y-20 sm:space-y-28" id="manfaat"></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="bg-brand-900 text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[.35] bg-[radial-gradient(800px_400px_at_20%_0%,#3F69EB,transparent_70%)]"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24 grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-14 items-center">
+    <div>
+      <p class="text-[13px] font-semibold text-brand-300">Kenali lebih dekat</p>
+      <h2 class="mt-3 text-[32px] sm:text-[40px] leading-[1.1] font-extrabold tracking-tightest">Satu menit mengenal Mobooking Merchant</h2>
+      <p class="mt-5 text-white/70 text-[17px] leading-relaxed">Lihat bagaimana pemilik usaha mengatur layanan, menerima antrean, dan memantau omzet langsung dari HP.</p>
+    </div>
+    <div class="rounded-2xl overflow-hidden aspect-video bg-black/30 ring-1 ring-white/15 shadow-2xl">
+      <iframe class="w-full h-full" src="https://www.youtube.com/embed/H5mWbofh4zM?si=9SWu8yWkj6UTbPSG" title="Video Mobooking Merchant" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section id="fitur" class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-6 items-end">
+      <div>
+        <p class="text-[13px] font-semibold text-brand-500">Fitur</p>
+        <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest">Semua yang dibutuhkan usaha jasa, sudah ada</h2>
+      </div>
+      <p class="text-[17px] leading-relaxed text-slate-450 lg:pb-1.5">Dari pelanggan pertama yang menemukan usaha Anda di peta, sampai laporan keuangan di akhir bulan.</p>
+    </div>
+
+    <!-- bento -->
+    <div class="mt-14 grid lg:grid-cols-6 gap-4">
+      <div class="lg:col-span-3 rounded-3xl bg-white border border-brand-100 p-6 sm:p-8 shadow-soft reveal">
+        <div class="flex items-center gap-2 text-brand-600 text-[13px] font-semibold"><i data-lucide="users" class="w-4 h-4"></i>Antrean online &amp; offline</div>
+        <h3 class="mt-3 text-[22px] font-bold tracking-tight">Satu daftar untuk semua pelanggan</h3>
+        <p class="mt-2 text-slate-450">Pesanan dari aplikasi dan pelanggan yang datang langsung masuk ke antrean yang sama, lengkap dengan estimasi giliran.</p>
+        <div class="mt-6 rounded-2xl bg-page border border-brand-50 p-3 space-y-2" id="antreanDemo"></div>
+      </div>
+      <div class="lg:col-span-3 rounded-3xl bg-white border border-brand-100 p-6 sm:p-8 shadow-soft reveal">
+        <div class="flex items-center gap-2 text-brand-600 text-[13px] font-semibold"><i data-lucide="file-bar-chart" class="w-4 h-4"></i>Laporan keuangan otomatis</div>
+        <h3 class="mt-3 text-[22px] font-bold tracking-tight">Omzet terekap tanpa hitung manual</h3>
+        <p class="mt-2 text-slate-450">Setiap transaksi tercatat otomatis. Lihat ringkasan per hari, minggu, atau bulan kapan saja.</p>
+        <div class="mt-6 rounded-2xl bg-page border border-brand-50 p-4" id="laporanDemo"></div>
+      </div>
+      <div class="lg:col-span-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="fiturKecil"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA MULAI -->
+<section class="bg-white border-y border-brand-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24 grid lg:grid-cols-[1fr_1fr] gap-14 items-center">
+    <div class="order-2 lg:order-1 relative h-[500px] max-w-[400px] w-full mx-auto" aria-hidden="true">
+      <div class="absolute inset-x-6 bottom-0 top-16 rounded-[40px] bg-brand-50"></div>
+      <div class="device absolute left-1/2 -translate-x-1/2 top-0 w-[250px] h-[500px]" data-phone="laporan"></div>
+    </div>
+    <div class="order-1 lg:order-2">
+      <p class="text-[13px] font-semibold text-brand-500">Mulai dalam hitungan menit</p>
+      <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest">Tidak perlu lagi mencatat semuanya secara manual</h2>
+      <ol class="mt-10 space-y-7" id="langkah"></ol>
+      <ul class="mt-10 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-ink/80" id="keunggulan"></ul>
+      <a href="#harga" data-daftar class="mt-10 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_10px_24px_-10px_rgba(63,105,235,.8)]">Mulai Sekarang Tanpa Biaya<i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <p class="text-[13px] font-semibold text-brand-500">Cerita mitra</p>
+    <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest max-w-2xl">Dipakai pelaku usaha jasa setiap hari</h2>
+    <div class="mt-14 grid lg:grid-cols-[1.25fr_1fr] gap-4" id="testi"></div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga" class="bg-white border-y border-brand-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+    <div class="text-center max-w-xl mx-auto">
+      <p class="text-[13px] font-semibold text-brand-500">Paket berlangganan</p>
+      <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest">Tawaran terbaik dari kami</h2>
+      <p class="mt-4 text-slate-450 text-[17px]">Mulai gratis. Naik ke PRO saat usaha Anda butuh lebih banyak kendali.</p>
+    </div>
+    <div class="mt-14 grid md:grid-cols-2 gap-5 items-start" id="hargaGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16">
+    <div>
+      <p class="text-[13px] font-semibold text-brand-500">FAQ</p>
+      <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest">Ada yang ingin ditanyakan?</h2>
+      <p class="mt-4 text-slate-450 text-[17px]">Belum menemukan jawabannya? Tim kami siap membantu lewat demo singkat.</p>
+      <a href="https://wa.me/628111595689?text=Halo%20tim%20sales%20Mobooking%2C%20saya%20ingin%20bertanya%20tentang%20Mobooking." target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 font-semibold text-brand-600 hover:gap-3 transition-all">Hubungi tim kami<i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+    <div class="divide-y divide-brand-100 border-y border-brand-100" id="faqList"></div>
+  </div>
+</section>
+
+<!-- SAMBUTAN CEO -->
+<section id="sambutan" class="px-4 sm:px-6 pb-20 sm:pb-28">
+  <div class="max-w-6xl mx-auto mb-10 sm:mb-12">
+    <p class="text-[13px] font-semibold text-brand-500">Dari pimpinan kami</p>
+    <h2 class="mt-3 text-[32px] sm:text-[42px] leading-[1.1] font-extrabold tracking-tightest">Sambutan CEO Mobooking</h2>
+  </div>
+  <div class="max-w-6xl mx-auto rounded-[28px] bg-white border border-brand-100 shadow-soft overflow-hidden grid lg:grid-cols-[minmax(0,420px)_1fr]">
+    <figure class="relative bg-brand-900 aspect-[4/5] lg:aspect-auto lg:min-h-full">
+      <img src="images/ceo-kristian-gottamm.webp"
+           srcset="images/ceo-kristian-gottamm-400.webp 400w, images/ceo-kristian-gottamm.webp 608w"
+           sizes="(min-width: 1024px) 420px, (min-width: 640px) 560px, 100vw"
+           width="608" height="760" loading="lazy" decoding="async"
+           alt="Kristian Gottamm, CEO Mobooking"
+           class="absolute inset-0 w-full h-full object-cover object-[50%_20%]">
+      <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-900/80 to-transparent"></div>
+      <figcaption class="absolute left-5 bottom-5 right-5 text-white">
+        <div class="font-bold text-[17px] tracking-tight">Kristian Gottamm</div>
+        <div class="text-white/75 text-[13.5px]">Chief Executive Officer, Mobooking</div>
+      </figcaption>
+    </figure>
+    <div class="p-7 sm:p-12 lg:p-14 flex flex-col justify-center">
+      <blockquote>
+        <p class="text-[26px] sm:text-[32px] leading-[1.2] font-extrabold tracking-tightest">“Kami membangun Mobooking agar pemilik usaha jasa bisa fokus melayani &amp; mengembangkan bisnisnya, bukan sibuk mengurus administrasi dan repot transaksi manual.”</p>
+        <div class="mt-7 space-y-4 text-[16.5px] leading-relaxed text-slate-450 max-w-[40rem]">
+          <p>Setiap hari, ribuan usaha jasa di Indonesia — tempat cuci kendaraan, barbershop, salon, klinik — dijalankan dengan kerja keras yang luar biasa. Sayangnya, banyak waktu pemiliknya masih habis untuk mencatat antrean, menghitung kas, dan mengatur karyawan secara manual.</p>
+          <p>Mobooking hadir untuk mengambil alih pekerjaan itu. Satu aplikasi untuk antrean, layanan, operator, dan keuangan, supaya Anda punya lebih banyak waktu untuk pelanggan, dan pelanggan merasakan pelayanan yang layak bagi seorang raja. Itulah arti <span class="text-ink font-semibold">Booking like a king</span> bagi kami.</p>
+          <p>Terima kasih telah mempertimbangkan Mobooking sebagai mitra usaha Anda. Kami ingin tumbuh bersama Anda.</p>
+        </div>
+      </blockquote>
+      <div class="mt-9 pt-7 border-t border-brand-100 flex items-center gap-4">
+        <svg width="34" height="15" viewBox="0 0 30 13" aria-hidden="true"><path d="M1.5 12 L3.2 2.2 L9.2 7.2 L15 1 L20.8 7.2 L26.8 2.2 L28.5 12 Z" fill="#F5C443"/></svg>
+        <div class="leading-tight"><div class="font-bold">Kristian Gottamm</div><div class="text-[14px] text-slate-450">CEO, Mobooking <span class="ml-1 text-[11px] font-medium text-amber-600">[konfirmasi teks sambutan]</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="px-4 sm:px-6 pb-20 sm:pb-28">
+  <div class="relative overflow-hidden max-w-6xl mx-auto rounded-[28px] bg-brand-500 text-white">
+    <div class="absolute inset-0" style="background:
+      linear-gradient(115deg, transparent 0 55%, rgba(255,255,255,.07) 55% 70%, transparent 70%),
+      linear-gradient(115deg, transparent 0 72%, rgba(255,255,255,.05) 72% 84%, transparent 84%),
+      radial-gradient(600px 300px at 0% 0%, rgba(255,255,255,.18), transparent 60%);"></div>
+    <div class="relative grid lg:grid-cols-[1.3fr_1fr] items-center">
+      <div class="px-6 sm:px-12 py-12 sm:py-16">
+        <h2 class="text-[32px] sm:text-[44px] leading-[1.08] font-extrabold tracking-tightest">Gabung sekarang menjadi Merchant Mobooking</h2>
+        <p class="mt-5 text-white/80 text-[17px] leading-relaxed max-w-lg">Jadwalkan demo, dan tim sales kami akan menghubungi Anda untuk membantu menyiapkan usaha Anda di Mobooking.</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="https://wa.me/628111595689?text=Halo%20tim%20sales%20Mobooking%2C%20saya%20ingin%20bertanya%20tentang%20Mobooking." target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-brand-600 font-semibold hover:bg-brand-50">Hubungi Sales</a>
+          <a href="#harga" data-daftar class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl ring-1 ring-inset ring-white/40 font-semibold hover:bg-white/10">Gabung Mitra</a>
+        </div>
+      </div>
+      <div class="relative hidden lg:block h-full min-h-[380px]" aria-hidden="true">
+        <div class="device absolute right-14 top-12 w-[230px] h-[470px] rotate-[6deg]" data-phone="masuk"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer id="kontak" class="bg-white border-t border-brand-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-[1.2fr_1fr] gap-12">
+    <div>
+      <div data-logo></div>
+      <p class="mt-6 text-slate-450 max-w-sm leading-relaxed">Aplikasi bisnis online yang membantu usaha kecil, menengah, dan berkembang menjalankan pemasaran, operasional, dan manajemen pelanggan dengan lebih mudah.</p>
+      <p class="mt-5 font-semibold">Semua mudah, mudahkan semua!</p>
+    </div>
+    <div>
+      <h3 class="text-[13px] font-semibold text-slate-450">Kontak</h3>
+      <dl class="mt-5 space-y-4 text-[15px]">
+        <div class="flex gap-3"><dt><i data-lucide="map-pin" class="w-[18px] h-[18px] text-brand-500 mt-0.5"></i><span class="sr-only">Alamat</span></dt><dd class="text-ink/80">Gedung BITC, Jl. HMS Mintaredja Sarjana Hukum No. 1, Baros, Kota Cimahi, Jawa Barat 40521</dd></div>
+        <div class="flex gap-3"><dt><i data-lucide="mail" class="w-[18px] h-[18px] text-brand-500 mt-0.5"></i><span class="sr-only">Email</span></dt><dd class="text-ink/80">info@mobooking.id <span class="ml-1 text-[11px] font-medium text-amber-600">[konfirmasi]</span></dd></div>
+        <div class="flex gap-3"><dt><i data-lucide="phone" class="w-[18px] h-[18px] text-brand-500 mt-0.5"></i><span class="sr-only">Telepon</span></dt><dd class="text-ink/80 tnum"><a href="https://wa.me/628111595689" target="_blank" rel="noopener" class="hover:text-brand-600 underline-offset-4 hover:underline">+62 811-1595-689</a> <span class="text-slate-450">(WhatsApp)</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="border-t border-brand-50"><div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-[13px] text-slate-450 flex flex-col sm:flex-row justify-between gap-2"><span>© 2026 Mobooking. Semua hak dilindungi.</span><span>Booking like a king.</span></div></div>
+</footer>
+
+<!-- FORM PENDAFTARAN MERCHANT -->
+<dialog id="daftarDialog" aria-labelledby="daftarJudul" class="m-0 sm:m-auto p-0 w-full sm:w-[min(640px,calc(100%-32px))] max-w-none sm:max-w-[640px] h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[calc(100dvh-48px)] sm:rounded-3xl bg-white text-ink shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm">
+  <div class="flex flex-col h-full sm:max-h-[calc(100dvh-48px)]">
+    <div class="flex items-start justify-between gap-4 px-5 sm:px-8 pt-6 pb-4 border-b border-brand-50">
+      <div>
+        <p class="text-[13px] font-semibold text-brand-500">Gabung jadi mitra</p>
+        <h2 id="daftarJudul" class="mt-1 text-[24px] sm:text-[28px] font-extrabold tracking-tightest leading-tight">Daftarkan usaha Anda</h2>
+        <p class="mt-1.5 text-[14.5px] text-slate-450">Isi sekali, tim kami akan menghubungi Anda lewat WhatsApp.</p>
+      </div>
+      <button type="button" data-tutup class="-mr-2 -mt-1 p-2 rounded-lg text-ink/60 hover:bg-brand-50 hover:text-ink" aria-label="Tutup form"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <form id="daftarForm" novalidate class="flex-1 overflow-y-auto px-5 sm:px-8 py-6">
+      <fieldset class="space-y-4">
+        <legend class="text-[12px] font-semibold uppercase tracking-[.08em] text-slate-450 mb-3">Usaha</legend>
+        <div>
+          <label for="f-usaha" class="block text-[14px] font-medium">Nama usaha</label>
+          <input id="f-usaha" name="business_name" required minlength="2" maxlength="120" autocomplete="organization" placeholder="mis. Cling Car Wash" class="field">
+          <p class="err" data-err="business_name"></p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="f-jenis" class="block text-[14px] font-medium">Jenis usaha</label>
+            <select id="f-jenis" name="business_type" required class="field">
+              <option value="" disabled selected>Pilih jenis usaha</option>
+              <option value="salon">Salon kecantikan</option>
+              <option value="barbershop">Pangkas rambut / barbershop</option>
+              <option value="cuci_kendaraan">Cuci kendaraan</option>
+              <option value="klinik">Klinik kesehatan</option>
+              <option value="gedung_serbaguna">Gedung serbaguna</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+            <p class="err" data-err="business_type"></p>
+          </div>
+          <div>
+            <label for="f-kota" class="block text-[14px] font-medium">Kota / kabupaten</label>
+            <input id="f-kota" name="city" required minlength="2" maxlength="80" autocomplete="address-level2" placeholder="mis. Cimahi" class="field">
+            <p class="err" data-err="city"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-4 mt-8">
+        <legend class="text-[12px] font-semibold uppercase tracking-[.08em] text-slate-450 mb-3">Pemilik</legend>
+        <div>
+          <label for="f-nama" class="block text-[14px] font-medium">Nama lengkap</label>
+          <input id="f-nama" name="owner_name" required minlength="2" maxlength="100" autocomplete="name" class="field">
+          <p class="err" data-err="owner_name"></p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="f-wa" class="block text-[14px] font-medium">Nomor WhatsApp</label>
+            <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" required autocomplete="tel" placeholder="08xx xxxx xxxx" class="field">
+            <p class="err" data-err="whatsapp"></p>
+          </div>
+          <div>
+            <label for="f-email" class="block text-[14px] font-medium">Email</label>
+            <input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="nama@usaha.com" class="field">
+            <p class="err" data-err="email"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-8">
+        <legend class="text-[12px] font-semibold uppercase tracking-[.08em] text-slate-450 mb-3">Paket yang diminati</legend>
+        <div class="grid grid-cols-3 gap-2" role="radiogroup">
+          <label class="paket"><input type="radio" name="plan_interest" value="free" class="sr-only"><span>FREE</span></label>
+          <label class="paket"><input type="radio" name="plan_interest" value="pro" class="sr-only"><span>PRO</span></label>
+          <label class="paket"><input type="radio" name="plan_interest" value="belum_tahu" class="sr-only" checked><span>Belum tahu</span></label>
+        </div>
+        <div class="mt-4">
+          <label for="f-catatan" class="block text-[14px] font-medium">Catatan <span class="text-slate-450 font-normal">(opsional)</span></label>
+          <textarea id="f-catatan" name="notes" rows="3" maxlength="1000" placeholder="mis. punya 2 cabang, ingin coba fitur antrean online" class="field resize-none"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Jebakan bot: manusia tidak melihat kolom ini -->
+      <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <label class="mt-6 flex gap-3 items-start text-[14px] text-ink/80 cursor-pointer">
+        <input type="checkbox" name="consent" required class="mt-0.5 w-[18px] h-[18px] rounded border-brand-200 text-brand-500 accent-[#3F69EB] shrink-0">
+        <span>Saya setuju dihubungi tim Mobooking lewat WhatsApp atau email terkait pendaftaran ini.</span>
+      </label>
+      <p class="err" data-err="consent"></p>
+
+      <p id="formError" role="alert" class="hidden mt-5 rounded-xl bg-rose-50 border border-rose-100 px-4 py-3 text-[14px] text-rose-700"></p>
+    </form>
+
+    <div class="px-5 sm:px-8 py-4 border-t border-brand-50 bg-white sm:rounded-b-3xl">
+      <button type="submit" form="daftarForm" id="daftarKirim" class="w-full inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 disabled:opacity-60 disabled:cursor-wait shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_10px_24px_-10px_rgba(63,105,235,.8)]">
+        <span>Kirim Pendaftaran</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+      <p class="mt-2.5 text-center text-[12.5px] text-slate-450">Gratis, tanpa kartu kredit.</p>
+    </div>
+
+    <!-- Berhasil -->
+    <div id="daftarSukses" class="hidden flex-1 px-6 sm:px-10 py-14 text-center flex-col items-center justify-center">
+      <span class="w-16 h-16 rounded-full bg-emerald-50 grid place-items-center"><i data-lucide="check" class="w-8 h-8 text-emerald-600"></i></span>
+      <h3 class="mt-6 text-[24px] font-extrabold tracking-tight">Pendaftaran terkirim</h3>
+      <p class="mt-2 text-slate-450 max-w-sm" id="suksesTeks"></p>
+      <button type="button" data-tutup class="mt-8 px-6 py-3 rounded-xl bg-brand-50 text-brand-700 font-semibold hover:bg-brand-100">Kembali ke halaman</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .field { margin-top:.375rem; width:100%; border-radius:.75rem; border:1px solid #E1E9FD; background:#FCFDFF; padding:.75rem .9rem; font-size:15px; color:#0F1733; transition: border-color .15s, box-shadow .15s; }
+  .field::placeholder { color:#9AA3BA; }
+  .field:focus { outline:none; border-color:#3F69EB; box-shadow:0 0 0 4px rgba(63,105,235,.12); background:#fff; }
+  .field[aria-invalid="true"] { border-color:#F43F5E; box-shadow:0 0 0 4px rgba(244,63,94,.08); }
+  select.field { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235B6683' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .85rem center; padding-right:2.5rem; }
+  select.field:invalid { color:#9AA3BA; }
+  .err { margin-top:.35rem; font-size:13px; color:#E11D48; min-height:0; }
+  .err:empty { display:none; }
+  .paket span { display:block; text-align:center; padding:.7rem .5rem; border-radius:.75rem; border:1px solid #E1E9FD; font-weight:600; font-size:14.5px; cursor:pointer; transition:all .15s; }
+  .paket input:checked + span { border-color:#3F69EB; background:#F0F4FE; color:#2B48B0; box-shadow:0 0 0 1px #3F69EB inset; }
+  .paket input:focus-visible + span { box-shadow:0 0 0 4px rgba(63,105,235,.2); }
+  dialog[open] { animation: muncul .2s ease-out; }
+  @keyframes muncul { from { opacity:0; transform: translateY(8px) scale(.99); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { dialog[open] { animation:none; } }
+</style>
+<script src="supabase-config.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+const K = t => t.replace('[konfirmasi]','<span class="ml-1 text-[11px] font-medium text-amber-600">[konfirmasi]</span>');
+
+/* Logo */
+const logo = `
+  <span class="inline-flex flex-col items-center leading-none select-none">
+    <svg width="30" height="13" viewBox="0 0 30 13" aria-hidden="true"><path d="M1.5 12 L3.2 2.2 L9.2 7.2 L15 1 L20.8 7.2 L26.8 2.2 L28.5 12 Z" fill="#F5C443"/></svg>
+    <span class="text-[21px] font-extrabold tracking-[-.02em] text-brand-500 -mt-[3px]">MOBOOKING</span>
+    <span class="text-[7.5px] font-semibold tracking-[.22em] text-ink/60 mt-[3px]">BOOKING LIKE A KING</span>
+  </span>`;
+document.querySelectorAll('[data-logo]').forEach(el => el.innerHTML = logo);
+
+/* Layar-layar ponsel */
+const status = dark => `<div class="flex justify-between items-center px-6 pt-3 pb-1 text-[10.5px] font-semibold ${dark?'text-white':'text-ink'} relative z-10"><span>9:41</span><span class="flex gap-1 items-center"><i data-lucide="signal" class="w-3 h-3"></i><i data-lucide="wifi" class="w-3 h-3"></i><i data-lucide="battery-full" class="w-3.5 h-3.5"></i></span></div>`;
+const usaha = [
+  ['Cling Car Wash','Rp20.000','1,3 km','2 antre',true],
+  ["Josh's Auto Detailing",'Rp20.000','1,8 km','4 antre',true],
+  ['Excellent Detailing','Rp150.000','2,1 km','Tutup',false],
+  ['Brian Auto Wash','Rp75.000','2,4 km','1 antre',true],
+];
+const thumb = c => `<div class="w-10 h-10 rounded-xl shrink-0 grid place-items-center" style="background:${c}"><i data-lucide="car" class="w-[18px] h-[18px] text-white"></i></div>`;
+const thumbs = ['#0F1733','#2B48B0','#5B6683','#16245C'];
+const screens = {
+  cari: () => `
+    <div class="bg-brand-500 text-white pb-9">${status(true)}
+      <div class="px-4 mt-2 flex items-center gap-2 text-[12px] font-semibold"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Cibabat, Cimahi<i data-lucide="chevron-down" class="w-3 h-3 opacity-70"></i></div>
+    </div>
+    <div class="-mt-5 mx-3 bg-white rounded-xl shadow-soft border border-brand-50 px-3 py-2.5 flex items-center gap-2 text-[11px] text-slate-450"><i data-lucide="search" class="w-3.5 h-3.5"></i>Cari layanan atau usaha</div>
+    <div class="flex gap-1.5 px-3 mt-3 text-[10px] font-medium">
+      <span class="px-2.5 py-1 rounded-full bg-brand-500 text-white">Car Wash</span><span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">Barber</span><span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">Salon</span>
+    </div>
+    <div class="px-3 mt-3 text-[10.5px] font-semibold text-slate-450">Terdekat dari Anda</div>
+    <div class="px-3 mt-2 space-y-2.5">${usaha.map(([n,h,d,a,open],i)=>`
+      <div class="flex items-center gap-2.5">
+        ${thumb(thumbs[i])}
+        <div class="min-w-0 flex-1 text-[10.5px] leading-tight">
+          <div class="font-semibold truncate">${n}</div>
+          <div class="text-slate-450 mt-0.5">Mulai <span class="text-brand-600 font-semibold">${h}</span> · ${d}</div>
+          <span class="inline-block mt-1 px-1.5 py-px rounded text-[9px] font-semibold ${open?'bg-emerald-50 text-emerald-700':'bg-slate-100 text-slate-450'}">${a}</span>
+        </div>
+      </div>`).join('')}</div>`,
+  owner: () => `
+    <div class="bg-brand-500 text-white pb-12">${status(true)}
+      <div class="px-4 mt-2 flex items-center justify-between"><span class="text-[12px] font-extrabold tracking-wide">MOBOOKING</span><i data-lucide="bell" class="w-4 h-4"></i></div>
+    </div>
+    <div class="-mt-9 mx-3 bg-white rounded-2xl shadow-soft border border-brand-50 p-3.5">
+      <div class="flex items-center gap-2.5">${thumb('#0F1733')}<div class="text-[10.5px] leading-tight"><div class="font-bold text-[12px]">Cling Car Wash</div><div class="text-slate-450 mt-0.5">Buka 06.00–21.00</div></div></div>
+      <div class="mt-3 flex items-center justify-between rounded-lg bg-brand-50 px-2.5 py-2 text-[10.5px] font-semibold text-brand-700">Status bisnis: Buka<span class="w-7 h-4 rounded-full bg-brand-500 relative"><span class="absolute right-0.5 top-0.5 w-3 h-3 rounded-full bg-white"></span></span></div>
+    </div>
+    <div class="mx-3 mt-3 grid grid-cols-2 gap-2 text-[10px]">
+      <div class="rounded-xl border border-brand-50 p-2.5"><div class="text-slate-450">Kuota layanan</div><div class="mt-1 text-[15px] font-bold tnum">7<span class="text-slate-450 font-medium text-[11px]">/10</span></div></div>
+      <div class="rounded-xl border border-brand-50 p-2.5"><div class="text-slate-450">Sedang dilayani</div><div class="mt-1 text-[15px] font-bold tnum">#8</div></div>
+      <div class="rounded-xl border border-brand-50 p-2.5"><div class="text-slate-450">Via aplikasi</div><div class="mt-1 text-[15px] font-bold tnum">15</div></div>
+      <div class="rounded-xl border border-brand-50 p-2.5"><div class="text-slate-450">Di tempat</div><div class="mt-1 text-[15px] font-bold tnum">3</div></div>
+    </div>
+    <div class="mx-3 mt-3 rounded-xl border border-brand-50 p-3 text-[10.5px]">
+      <div class="flex items-center justify-between"><span class="font-bold text-[11.5px]">Hari ini</span><span class="text-emerald-600 font-semibold">+12%</span></div>
+      <div class="mt-2 flex justify-between"><span class="text-slate-450">Pemasukan</span><b class="tnum">Rp350.000</b></div>
+      <div class="mt-1 flex justify-between"><span class="text-slate-450">Pengeluaran</span><b class="tnum">Rp250.000</b></div>
+      <div class="mt-1.5 pt-1.5 border-t border-brand-50 flex justify-between"><span>Keuntungan</span><b class="tnum text-emerald-600">Rp100.000</b></div>
+    </div>`,
+  laporan: () => `
+    <div class="bg-white">${status(false)}
+      <div class="px-4 mt-2 flex items-center gap-2 text-[13px] font-bold"><i data-lucide="arrow-left" class="w-4 h-4"></i>Laporan Keuangan</div>
+      <div class="mx-4 mt-3 grid grid-cols-3 rounded-lg bg-brand-50 p-1 text-[10px] font-semibold text-center"><span class="rounded-md bg-white shadow-sm py-1 text-brand-600">Hari ini</span><span class="py-1 text-slate-450">Minggu</span><span class="py-1 text-slate-450">Bulan</span></div>
+      <div class="px-4 mt-4"><div class="text-[10.5px] text-slate-450">Keuntungan bersih</div><div class="text-[24px] font-extrabold tracking-tight tnum">Rp100.000</div></div>
+      <div class="mx-4 mt-3 h-24 flex items-end gap-1.5">${[38,52,44,63,58,80,72].map((h,i)=>`<div class="flex-1 rounded-t-md ${i===6?'bg-brand-500':'bg-brand-100'}" style="height:${h}%"></div>`).join('')}</div>
+      <div class="mx-4 mt-1 flex justify-between text-[9px] text-slate-450"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+      <div class="mx-4 mt-4 space-y-2 text-[10.5px]">
+        <div class="flex justify-between"><span class="text-slate-450">Pemasukan</span><b class="tnum">Rp350.000</b></div>
+        <div class="flex justify-between"><span class="text-slate-450">Pengeluaran</span><b class="tnum">Rp250.000</b></div>
+      </div>
+      <div class="mx-4 mt-4 text-[11px] font-bold">Transaksi terakhir</div>
+      <div class="mx-4 mt-2 space-y-2.5 text-[10.5px]">
+        ${[['Cuci + Wax','Andi','Rp60.000'],['Cuci Mobil','Rina','Rp35.000'],['Detailing','Budi','Rp150.000']].map(([l,n,v])=>`<div class="flex items-center gap-2"><span class="w-7 h-7 rounded-lg bg-emerald-50 grid place-items-center"><i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-600"></i></span><div class="flex-1 leading-tight"><div class="font-semibold">${l}</div><div class="text-slate-450">${n}</div></div><b class="tnum">${v}</b></div>`).join('')}
+      </div>
+    </div>`,
+  masuk: () => `
+    <div class="bg-white h-full">${status(false)}
+      <div class="px-5 pt-8 text-center">
+        <div class="mx-auto w-16 h-16 rounded-2xl bg-brand-50 grid place-items-center"><i data-lucide="store" class="w-8 h-8 text-brand-500"></i></div>
+        <div class="mt-4 text-[15px] font-bold text-ink">Halo, selamat datang!</div>
+        <div class="mt-1 text-[10.5px] text-slate-450">Masuk untuk mengelola usaha Anda</div>
+        <div class="mt-6 text-left text-[10px] text-slate-450">Email</div>
+        <div class="mt-1 rounded-lg border border-brand-100 px-3 py-2 text-left text-[10.5px] text-slate-450">nama@usaha.com</div>
+        <div class="mt-5 rounded-lg bg-brand-500 text-white py-2.5 text-[11px] font-semibold">Masuk sebagai Owner</div>
+        <div class="mt-2 rounded-lg bg-brand-50 text-brand-700 py-2.5 text-[11px] font-semibold">Masuk sebagai Operator</div>
+      </div>
+    </div>`,
+};
+document.querySelectorAll('[data-phone]').forEach(el => el.innerHTML = `<div class="island"></div><div class="screen">${screens[el.dataset.phone]()}</div>`);
+
+/* Kategori */
+const kategori = [['sparkles','Salon Kecantikan'],['scissors','Pangkas Rambut'],['car','Cuci Kendaraan'],['stethoscope','Klinik Kesehatan'],['building-2','Gedung Serbaguna'],['plus','Dan lainnya']];
+$('kategori').innerHTML = kategori.map(([i,t]) => `<li class="shrink-0 inline-flex items-center gap-2 rounded-full bg-white border border-brand-100 pl-2 pr-4 py-2 text-[14px] font-medium text-ink/85 shadow-soft"><span class="w-7 h-7 rounded-full bg-brand-50 grid place-items-center"><i data-lucide="${i}" class="w-[15px] h-[15px] text-brand-600"></i></span>${t}</li>`).join('');
+
+/* Pilar */
+const pilar = [
+  ['wallet','Operasional & Keuangan','Operasional lancar dan pencatatan keuangan yang mudah serta otomatis.'],
+  ['megaphone','Pemasaran & Pelanggan','Perluas pemasaran, tambah pelanggan baru, dan kelola antrean secara online.'],
+  ['activity','Monitoring Real-Time','Pantau usaha kapan saja dan di mana saja, tanpa catatan manual.'],
+  ['trending-up','Pengembangan Bisnis','Fitur dan peluang untuk memaksimalkan pertumbuhan usaha Anda.'],
+];
+$('pilar').innerHTML = pilar.map(([i,t,d],k) => `
+  <div class="bg-white p-6 sm:p-7">
+    <div class="flex items-center justify-between"><span class="w-10 h-10 rounded-xl bg-brand-50 grid place-items-center"><i data-lucide="${i}" class="w-5 h-5 text-brand-600"></i></span><span class="text-[12px] font-semibold text-brand-300 tnum">0${k+1}</span></div>
+    <h3 class="mt-6 font-bold text-[17px] tracking-tight">${t}</h3>
+    <p class="mt-2 text-[15px] leading-relaxed text-slate-450">${d}</p>
+  </div>`).join('');
+
+/* Manfaat — tiap visual menggambarkan isinya */
+const visual = {
+  pelanggan: `
+    <div class="relative rounded-3xl bg-brand-50 p-6 sm:p-10">
+      <div class="bg-white rounded-2xl shadow-lift border border-brand-50 p-4 max-w-sm">
+        <div class="flex items-center justify-between text-[12px]"><span class="font-semibold">Pesanan masuk</span><span class="text-slate-450">Hari ini</span></div>
+        <div class="mt-3 space-y-2.5">${[['Rina','Cuci Mobil','09.30','Aplikasi'],['Dimas','Cuci + Wax','09.45','Aplikasi'],['Pak Hadi','Detailing','10.00','Di tempat']].map(([n,l,j,s])=>`
+          <div class="flex items-center gap-3 rounded-xl border border-brand-50 px-3 py-2.5">
+            <span class="w-8 h-8 rounded-full bg-brand-500 text-white text-[12px] font-bold grid place-items-center">${n[0]}</span>
+            <div class="flex-1 text-[12.5px] leading-tight"><div class="font-semibold">${n}</div><div class="text-slate-450">${l} · ${j}</div></div>
+            <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full ${s==='Aplikasi'?'bg-brand-50 text-brand-700':'bg-slate-100 text-slate-450'}">${s}</span>
+          </div>`).join('')}</div>
+      </div>
+      <div class="absolute right-4 sm:right-8 -bottom-5 bg-white rounded-2xl shadow-lift border border-brand-50 px-4 py-3 text-[12.5px]"><div class="text-slate-450">Pelanggan baru bulan ini</div><div class="mt-0.5 text-[20px] font-extrabold tnum">+38</div></div>
+    </div>`,
+  laporan: `
+    <div class="rounded-3xl bg-brand-50 p-6 sm:p-10">
+      <div class="bg-white rounded-2xl shadow-lift border border-brand-50 p-5">
+        <div class="flex items-center justify-between"><span class="text-[12px] text-slate-450">Omzet · 7 hari terakhir</span><span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">+12%</span></div>
+        <div class="mt-1 text-[26px] font-extrabold tracking-tight tnum">Rp2.450.000</div>
+        <svg viewBox="0 0 300 90" class="mt-4 w-full h-24" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3F69EB" stop-opacity=".22"/><stop offset="1" stop-color="#3F69EB" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 70 L50 58 L100 64 L150 40 L200 46 L250 22 L300 28 L300 90 L0 90 Z" fill="url(#g1)"/>
+          <path d="M0 70 L50 58 L100 64 L150 40 L200 46 L250 22 L300 28" fill="none" stroke="#3F69EB" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="mt-4 grid grid-cols-3 gap-3 text-[12px]">
+          <div><div class="text-slate-450">Pemasukan</div><div class="font-bold tnum mt-0.5">Rp3,1 jt</div></div>
+          <div><div class="text-slate-450">Pengeluaran</div><div class="font-bold tnum mt-0.5">Rp0,65 jt</div></div>
+          <div><div class="text-slate-450">Transaksi</div><div class="font-bold tnum mt-0.5">96</div></div>
+        </div>
+      </div>
+    </div>`,
+  kembang: `
+    <div class="rounded-3xl bg-brand-50 p-6 sm:p-10">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="col-span-2 bg-white rounded-2xl shadow-lift border border-brand-50 p-4 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-crown/25 grid place-items-center"><i data-lucide="handshake" class="w-5 h-5 text-[#8A6500]"></i></span>
+          <div class="text-[12.5px] leading-tight"><div class="font-semibold">Ajakan kerja sama</div><div class="text-slate-450 mt-0.5">Escode Salon ingin bundling promo dengan Anda</div></div>
+        </div>
+        ${[['Parfum Mobil','Rp25.000','droplets'],['Microfiber Premium','Rp40.000','shirt']].map(([n,h,i])=>`
+        <div class="bg-white rounded-2xl shadow-soft border border-brand-50 p-4">
+          <div class="h-16 rounded-xl bg-brand-50 grid place-items-center"><i data-lucide="${i}" class="w-6 h-6 text-brand-500"></i></div>
+          <div class="mt-3 text-[12.5px] font-semibold">${n}</div><div class="text-[12px] text-brand-600 font-semibold tnum">${h}</div>
+        </div>`).join('')}
+      </div>
+    </div>`,
+};
+const manfaat = [
+  ['pelanggan','Lebih banyak pelanggan','Ubah pencari menjadi pelanggan','Usaha Anda tampil di pencarian Mobooking. Pelanggan melihat layanan, harga, dan antrean, lalu memesan langsung secara real-time — tanpa biaya pemasaran tambahan.',['Tampil di pencarian dan peta','Pelanggan antre dari HP','Promo dan membership untuk pelanggan setia']],
+  ['laporan','Laporan otomatis','Laporan bisnis siap dalam sekejap','Pantau omzet secara real-time, unduh laporan pemasukan dan pengeluaran, dan ambil keputusan dari dashboard yang terpusat.',['Transaksi tercatat otomatis','Ringkasan harian, mingguan, bulanan','Bisa dipantau dari mana saja']],
+  ['kembang','Tumbuh bersama','Kembangkan bisnis dengan optimal','Buka sumber pendapatan baru lewat kerja sama antar merchant dan jual produk pendukung langsung dari aplikasi.',['Kerja sama antar merchant','Produk toko di aplikasi','Peluang jaringan mitra & permodalan [konfirmasi]']],
+];
+$('manfaat').innerHTML = manfaat.map(([v,tag,t,d,pts],k) => `
+  <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
+    <div class="${k%2?'lg:order-2':''}">
+      <p class="text-[13px] font-semibold text-brand-500 tnum">0${k+1} — ${tag}</p>
+      <h3 class="mt-3 text-[26px] sm:text-[32px] leading-[1.15] font-extrabold tracking-tight">${t}</h3>
+      <p class="mt-4 text-[17px] leading-relaxed text-slate-450">${d}</p>
+      <ul class="mt-6 space-y-3 text-[15.5px]">${pts.map(p=>`<li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i><span>${K(p)}</span></li>`).join('')}</ul>
+    </div>
+    <div class="${k%2?'lg:order-1':''}">${visual[v]}</div>
+  </div>`).join('');
+
+/* Bento: antrean & laporan */
+$('antreanDemo').innerHTML = [['7','Rina','Cuci Mobil','Dilayani','bg-brand-500 text-white'],['8','Dimas','Cuci + Wax','Berikutnya','bg-brand-50 text-brand-700'],['9','Pak Hadi','Detailing','~25 menit','bg-white text-slate-450 border border-brand-100']].map(([no,n,l,s,c])=>`
+  <div class="flex items-center gap-3 rounded-xl bg-white border border-brand-50 px-3 py-2.5">
+    <span class="w-9 h-9 rounded-lg bg-page border border-brand-100 grid place-items-center text-[13px] font-bold tnum">#${no}</span>
+    <div class="flex-1 leading-tight text-[13px]"><div class="font-semibold">${n}</div><div class="text-slate-450 text-[12px]">${l}</div></div>
+    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${c}">${s}</span>
+  </div>`).join('');
+$('laporanDemo').innerHTML = `
+  <div class="flex items-end justify-between">
+    <div><div class="text-[12px] text-slate-450">Keuntungan hari ini</div><div class="text-[24px] font-extrabold tracking-tight tnum">Rp100.000</div></div>
+    <div class="flex rounded-lg bg-white border border-brand-100 p-0.5 text-[11px] font-semibold"><span class="px-2 py-1 rounded-md bg-brand-500 text-white">Hari</span><span class="px-2 py-1 text-slate-450">Minggu</span><span class="px-2 py-1 text-slate-450">Bulan</span></div>
+  </div>
+  <div class="mt-4 h-20 flex items-end gap-2">${[38,52,44,63,58,80,72].map((h,i)=>`<div class="flex-1 rounded-t-md ${i===6?'bg-brand-500':'bg-brand-200'}" style="height:${h}%"></div>`).join('')}</div>
+  <div class="mt-3 grid grid-cols-2 gap-3 text-[12.5px]">
+    <div class="rounded-lg bg-white border border-brand-50 px-3 py-2"><div class="text-slate-450">Pemasukan</div><div class="font-bold tnum">Rp350.000</div></div>
+    <div class="rounded-lg bg-white border border-brand-50 px-3 py-2"><div class="text-slate-450">Pengeluaran</div><div class="font-bold tnum">Rp250.000</div></div>
+  </div>`;
+
+const fiturKecil = [
+  ['map-pin','Tampil di Pencarian Maps','Muncul di pencarian lokasi terdekat calon pelanggan.'],
+  ['tags','Jenis Layanan & Harga','Atur layanan, durasi, dan harga sendiri kapan saja.'],
+  ['credit-card','Beragam Metode Pembayaran','Tunai dan non-tunai, semuanya tercatat otomatis.'],
+  ['badge-percent','Membership','Program member supaya pelanggan setia kembali lagi.'],
+  ['user-cog','Kelola Operator','Tambah karyawan dengan akses sesuai perannya.'],
+  ['monitor-dot','Monitoring Real-Time','Kuota, nomor yang dilayani, dan pesanan masuk.'],
+  ['shopping-bag','Produk Toko','Jual produk pendukung langsung dari aplikasi.'],
+  ['layout-dashboard','Dashboard Panel','Ringkasan usaha di satu layar untuk Owner.'],
+];
+$('fiturKecil').innerHTML = fiturKecil.map(([i,t,d]) => `
+  <div class="rounded-2xl bg-white border border-brand-100 p-5 hover:border-brand-300 hover:shadow-soft transition reveal">
+    <i data-lucide="${i}" class="w-5 h-5 text-brand-500"></i>
+    <h3 class="mt-4 font-semibold text-[15.5px] tracking-tight">${t}</h3>
+    <p class="mt-1.5 text-[14px] leading-relaxed text-slate-450">${d}</p>
+  </div>`).join('');
+
+/* Langkah & keunggulan */
+const langkah = [
+  ['Daftar sebagai Owner','Unduh aplikasi Mobooking dan buat akun usaha Anda dalam beberapa menit.'],
+  ['Atur layanan & operator','Isi jam buka, layanan, harga, dan tambahkan karyawan sebagai operator.'],
+  ['Terima antrean','Pesanan online dan pelanggan di tempat langsung tercatat — begitu juga keuangannya.'],
+];
+$('langkah').innerHTML = langkah.map(([t,d],k) => `
+  <li class="flex gap-5">
+    <span class="shrink-0 w-10 h-10 rounded-full border-2 border-brand-500 text-brand-600 grid place-items-center font-bold tnum">${k+1}</span>
+    <div><h3 class="font-bold text-[17px] tracking-tight">${t}</h3><p class="mt-1 text-slate-450 leading-relaxed">${d}</p></div>
+  </li>`).join('');
+const keunggulan = ['Antrean tercatat otomatis oleh sistem','Jangkauan pelanggan baru lebih luas','Kendali mudah dengan peran Owner & Operator','Tampilan sederhana, mudah dipelajari'];
+$('keunggulan').innerHTML = keunggulan.map(t => `<li class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-[18px] h-[18px] text-brand-500 shrink-0 mt-0.5"></i>${t}</li>`).join('');
+
+/* Testimoni */
+const testi = [
+  ['Ken Barbershop','Nadif','Pemilik','Karyawan kami jadi lebih mudah mencatat keuangan secara online. Lebih rapi, dan kemungkinan kecurangan bisa ditekan.'],
+  ['Escode Salon','Yasmin','Pemilik','Kapster kami bisa melayani lebih banyak pelanggan daripada mengurus administrasi. Penjualan naik walau tim terbatas.'],
+  ['Carwash 99','Adit','Pengelola','Jumlah pelanggan yang datang jadi bisa diperkirakan, sehingga karyawan bisa memberi pelayanan yang lebih optimal.'],
+];
+const [t0, ...tRest] = testi;
+$('testi').innerHTML = `
+  <figure class="rounded-3xl bg-brand-500 text-white p-8 sm:p-10 flex flex-col justify-between reveal">
+    <div><div class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-semibold"><i data-lucide="scissors" class="w-4 h-4"></i>${t0[0]}</div>
+    <blockquote class="mt-8 text-[22px] sm:text-[26px] leading-[1.35] font-semibold tracking-tight">“${t0[3]}”</blockquote></div>
+    <figcaption class="mt-10 flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-white text-brand-600 grid place-items-center font-bold">${t0[1][0]}</span><span><b class="block">${t0[1]}</b><span class="text-white/70 text-[14px]">${t0[2]}, ${t0[0]}</span></span></figcaption>
+  </figure>
+  <div class="grid gap-4">${tRest.map(([u,n,r,q]) => `
+    <figure class="rounded-3xl bg-white border border-brand-100 p-7 reveal">
+      <blockquote class="text-[16.5px] leading-relaxed text-ink/85">“${q}”</blockquote>
+      <figcaption class="mt-6 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 grid place-items-center font-bold">${n[0]}</span><span><b class="block text-[15px]">${n}</b><span class="text-slate-450 text-[13.5px]">${r}, ${u}</span></span></figcaption>
+    </figure>`).join('')}</div>`;
+
+/* Harga */
+const fitur = ['Kelola antrean','Kelola pelanggan','Kelola keuangan','Kelola promosi','1 akun pemilik','Akun operator','Highlight di pencarian','Gratis starter pack','Dashboard panel','Store management'];
+const kartuHarga = (nama, sub, harga, satuan, catatan, list, pro) => `
+  <div class="relative rounded-3xl p-7 sm:p-9 ${pro?'bg-ink text-white shadow-lift':'bg-white border border-brand-100'}">
+    <div class="flex items-center justify-between">
+      <h3 class="text-[20px] font-bold">${nama}</h3>
+      ${pro?'<span class="text-[11.5px] font-semibold bg-crown text-ink px-2.5 py-1 rounded-full">Paling lengkap</span>':''}
+    </div>
+    <p class="mt-1 text-[14.5px] ${pro?'text-white/60':'text-slate-450'}">${sub}</p>
+    <div class="mt-6 flex items-baseline gap-1"><span class="text-[44px] font-extrabold tracking-tightest tnum">${harga}</span><span class="${pro?'text-white/60':'text-slate-450'}">${satuan}</span></div>
+    <p class="text-[12.5px] ${pro?'text-white/60':'text-slate-450'} min-h-5">${catatan}</p>
+    <a href="#harga" data-daftar="${pro?'pro':'free'}" class="mt-6 block text-center px-6 py-3.5 rounded-xl font-semibold ${pro?'bg-brand-500 hover:bg-brand-600 text-white':'bg-brand-50 text-brand-700 hover:bg-brand-100'}">${pro?'Daftar Sekarang':'Daftar Sekarang, Gratis'}</a>
+    <ul class="mt-8 space-y-3 text-[15px]">${list.map(([f,ok]) => `<li class="flex items-center gap-3 ${ok?'':(pro?'text-white/35':'text-ink/35 line-through decoration-ink/20')}"><i data-lucide="${ok?'check':'minus'}" class="w-[18px] h-[18px] shrink-0 ${ok?(pro?'text-brand-300':'text-brand-500'):'opacity-60'}"></i>${f}</li>`).join('')}</ul>
+  </div>`;
+$('hargaGrid').innerHTML =
+  kartuHarga('Merchant PRO','Untuk usaha yang ingin tumbuh','3%','/transaksi','Tanpa biaya bulanan. Fee hanya dipotong dari transaksi yang berhasil.', fitur.map((f,i)=>[i===5?'Akun operator unlimited':f,true]), true) +
+  kartuHarga('Merchant FREE','Untuk mulai mencoba','Rp0','/bulan','Fitur dasar tanpa biaya.', fitur.map((f,i)=>[f, i===0||i===4]), false);
+
+/* FAQ */
+const faq = [
+  ['Apa itu Mobooking?','Mobooking adalah aplikasi untuk pemilik usaha jasa dan layanan — seperti salon, barbershop, cuci kendaraan, atau klinik — untuk mengelola antrean, layanan, operator, pelanggan, dan keuangan dalam satu tempat.'],
+  ['Bagaimana cara bergabung menjadi Merchant Mobooking?','Unduh aplikasi Mobooking, daftar sebagai Owner, lalu lengkapi profil usaha, jam buka, serta daftar layanan dan harga. Usaha Anda langsung bisa menerima pesanan.'],
+  ['Apakah ada biaya untuk menggunakan Mobooking?','Paket Merchant FREE bisa dipakai tanpa biaya. Paket Merchant PRO tanpa biaya bulanan; Anda cukup membayar fee 3% dari setiap transaksi yang berhasil.'],
+  ['Apa beda akun Owner dan Operator?','Owner memegang kendali penuh: pengaturan usaha, layanan, laporan keuangan, dan operator. Operator adalah karyawan yang melayani antrean dan mencatat transaksi sesuai akses yang diberikan.'],
+  ['Jenis usaha apa saja yang cocok?','Semua usaha jasa yang melayani pelanggan dengan antrean atau jadwal: salon, pangkas rambut, cuci kendaraan, klinik, gedung serbaguna, dan lainnya.'],
+  ['Apakah pelanggan saya harus memakai aplikasi?','Tidak harus. Pelanggan yang datang langsung tetap bisa dicatat sebagai antrean offline oleh operator, berdampingan dengan pesanan online.'],
+];
+$('faqList').innerHTML = faq.map(([q,a],i) => `
+  <details class="group py-1" ${i===0?'open':''}>
+    <summary class="flex items-center justify-between gap-6 cursor-pointer py-5 text-[17px] font-semibold tracking-tight">${q}<span class="chev shrink-0 w-8 h-8 rounded-full border border-brand-200 text-brand-600 grid place-items-center transition-transform duration-200"><i data-lucide="plus" class="w-4 h-4"></i></span></summary>
+    <p class="pb-6 pr-12 text-slate-450 leading-relaxed">${K(a)}</p>
+  </details>`).join('');
+
+lucide.createIcons({ attrs: { 'stroke-width': 1.9 } });
+
+/* Form pendaftaran merchant → Supabase (insert-only, dijaga RLS) */
+(() => {
+  const dlg = $('daftarDialog'), form = $('daftarForm'), kirim = $('daftarKirim');
+  const sukses = $('daftarSukses'), formErr = $('formError');
+  const footer = kirim.parentElement;
+
+  const buka = plan => {
+    form.reset(); form.hidden = false; footer.hidden = false;
+    sukses.classList.add('hidden'); sukses.classList.remove('flex');
+    formErr.classList.add('hidden');
+    form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    form.querySelectorAll('.err').forEach(el => el.textContent = '');
+    if (plan) form.querySelector(`[name=plan_interest][value="${plan}"]`).checked = true;
+    dlg.showModal();
+    setTimeout(() => $('f-usaha').focus(), 50);
+  };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-daftar]');
+    if (!t) return;
+    e.preventDefault();
+    $('mobileMenu')?.classList.add('hidden');
+    buka(t.dataset.daftar || null);
+  });
+  dlg.querySelectorAll('[data-tutup]').forEach(b => b.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  const normWA = v => {
+    let d = v.replace(/[^\d+]/g, '');
+    if (d.startsWith('+62')) d = '0' + d.slice(3);
+    else if (d.startsWith('62')) d = '0' + d.slice(2);
+    return d;
+  };
+  const cek = {
+    business_name: v => v.trim().length >= 2 || 'Isi nama usaha.',
+    business_type: v => !!v || 'Pilih jenis usaha.',
+    city: v => v.trim().length >= 2 || 'Isi kota atau kabupaten.',
+    owner_name: v => v.trim().length >= 2 || 'Isi nama lengkap Anda.',
+    whatsapp: v => /^0[0-9]{8,14}$/.test(normWA(v)) || 'Nomor WhatsApp belum valid. Contoh: 0812 3456 7890.',
+    email: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()) || 'Alamat email belum valid.',
+  };
+  const tandai = (name, msg) => {
+    const el = form.elements[name], p = form.querySelector(`[data-err="${name}"]`);
+    if (el && el.setAttribute) msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid');
+    if (p) p.textContent = msg || '';
+  };
+  Object.keys(cek).forEach(n => form.elements[n].addEventListener('input', () => {
+    if (form.elements[n].getAttribute('aria-invalid')) { const r = cek[n](form.elements[n].value); tandai(n, r === true ? '' : r); }
+  }));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    formErr.classList.add('hidden');
+    let pertama = null;
+    for (const [n, fn] of Object.entries(cek)) {
+      const r = fn(form.elements[n].value); tandai(n, r === true ? '' : r);
+      if (r !== true && !pertama) pertama = form.elements[n];
+    }
+    const setuju = form.elements.consent.checked;
+    tandai('consent', setuju ? '' : 'Centang persetujuan agar tim kami bisa menghubungi Anda.');
+    if (!setuju && !pertama) pertama = form.elements.consent;
+    if (pertama) { pertama.focus(); return; }
+
+    const nama = form.elements.owner_name.value.trim().split(/\s+/)[0];
+    const selesai = () => {
+      form.hidden = true; footer.hidden = true;
+      $('suksesTeks').textContent = `Terima kasih, ${nama}. Tim Mobooking akan menghubungi Anda lewat WhatsApp dalam 1×24 jam kerja.`;
+      sukses.classList.remove('hidden'); sukses.classList.add('flex');
+    };
+    if (form.elements.website.value) { selesai(); return; } // bot: pura-pura berhasil
+
+    const data = {
+      business_name: form.elements.business_name.value.trim(),
+      business_type: form.elements.business_type.value,
+      city: form.elements.city.value.trim(),
+      owner_name: form.elements.owner_name.value.trim(),
+      whatsapp: normWA(form.elements.whatsapp.value),
+      email: form.elements.email.value.trim().toLowerCase(),
+      plan_interest: form.elements.plan_interest.value,
+      notes: form.elements.notes.value.trim() || null,
+      consent: true,
+    };
+
+    kirim.disabled = true; kirim.firstElementChild.textContent = 'Mengirim…';
+    try {
+      const cfg = window.MOBOOKING_SUPABASE;
+      const res = await fetch(`${cfg.url}/rest/v1/merchant_registrations`, {
+        method: 'POST',
+        headers: { apikey: cfg.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      selesai();
+    } catch (err) {
+      formErr.textContent = 'Pendaftaran belum terkirim. Periksa koneksi internet Anda, lalu coba lagi.';
+      formErr.classList.remove('hidden');
+    } finally {
+      kirim.disabled = false; kirim.firstElementChild.textContent = 'Kirim Pendaftaran';
+    }
+  });
+})();
+
+/* Interaksi */
+const btn = $('menuBtn'), menu = $('mobileMenu');
+btn.addEventListener('click', () => { const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', open); });
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', false); }));
+const hb = $('headerBg');
+const onScroll = () => hb.classList.toggle('border-brand-100', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
